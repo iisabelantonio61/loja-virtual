@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Comprar {{ produto.nome }}{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto; background: var(--surface); padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow-md);">
+    
+    <h2 style="margin-bottom: 20px; text-align: center; color: var(--text-main);">🛒 Comprar Produto</h2>
+    
+    <!-- Informação do Produto -->
+    <div style="text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+        {% if produto.imagem %}
+            <img src="{{ produto.imagem.url }}" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+        {% else %}
+            <div style="width: 120px; height: 120px; background: #e5e7eb; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 3rem;">📦</div>
+        {% endif %}
+        <h3 style="margin-top: 10px; color: var(--text-main); font-size: 1.4rem;">{{ produto.nome }}</h3>
+        <p style="color: var(--success); font-weight: bold; font-size: 1.3rem; margin-top: 5px;">Kz {{ produto.preco }}</p>
+    </div>
+
+    <!-- Formulário de Quantidade -->
+    <form method="POST" action="{% url 'adicionar_ao_carrinho' produto.id %}">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 30px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--text-main);">Quantidade:</label>
+            <input type="number" name="quantidade" value="1" min="1" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem;" required>
+        </div>
+        
+        <div style="display: flex; gap: 15px;">
+            <a href="{% url 'lista_produtos' %}" class="btn btn-outline" style="flex: 1; justify-content: center; padding: 12px;">Cancelar</a>
+            <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center; padding: 12px;">Confirmar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

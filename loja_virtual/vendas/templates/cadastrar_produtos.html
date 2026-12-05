@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastrar Produtos{% endblock %}
+
+{% block content %}
+    <style>
+        .form-wrapper { max-width: 700px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 40px; }
+        .form-header { margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+        .form-header h2 { font-size: 1.6rem; color: var(--text-main); margin-bottom: 5px; }
+        .form-header p { color: var(--text-muted); font-size: 0.95rem; }
+        
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        
+        .form-group label { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; color: var(--text-main); }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 15px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 1rem; background-color: var(--bg-color); transition: all 0.2s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none; border-color: var(--primary); background-color: #fff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        .error-message { color: var(--danger); font-size: 0.85rem; margin-top: 5px; }
+        .form-actions { display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px; }
+    </style>
+
+    <div class="form-wrapper">
+        <div class="form-header">
+            <h2>Novo Produto</h2>
+            <p>Preencha as informações para adicionar um novo item à loja.</p>
+        </div>
+
+        <!-- ATENÇÃO AO ENCTYPE ABAIXO -->
+        <form method="POST" action="{% url 'cadastrar_produtos' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-grid">
+                {% for field in form %}
+                    <div class="form-group {% if field.name == 'descricao' or field.name == 'imagem' %}full-width{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="error-message">{{ field.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="form-actions">
+                <a href="{% url 'lista_produtos' %}" class="btn btn-outline">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Salvar Produto</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

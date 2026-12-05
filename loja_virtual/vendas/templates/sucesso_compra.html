@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Compra Sucedida{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 50px auto; text-align: center; background: var(--surface); padding: 50px; border-radius: var(--radius); box-shadow: var(--shadow-lg);">
+    <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+    <h2 style="color: var(--success); margin-bottom: 15px;">Pagamento Aprovado!</h2>
+    <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 30px;">
+        A sua encomenda <strong>#{{ encomenda.id }}</strong> foi paga com sucesso e já está a ser processada.
+    </p>
+    <a href="{% url 'lista_produtos' %}" class="btn btn-primary">Voltar às Compras</a>
+</div>
+{% endblock %}

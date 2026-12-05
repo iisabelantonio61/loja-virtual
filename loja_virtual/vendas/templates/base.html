@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MinhaLoja Virtual{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5; --primary-hover: #4338ca; --bg-color: #f9fafb;
+            --surface: #ffffff; --text-main: #111827; --text-muted: #6b7280;
+            --border: #e5e7eb; --success: #10b981; --danger: #ef4444;
+            --radius: 12px; --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1); --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; line-height: 1.5; }
+        a { text-decoration: none; color: var(--primary); transition: 0.2s; }
+        a:hover { color: var(--primary-hover); }
+        ul { list-style: none; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        main { flex: 1; padding: 40px 0; }
+        
+        /* Navbar */
+        .navbar { background-color: var(--surface); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 100; }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .nav-links { display: flex; align-items: center; gap: 24px; }
+        .nav-links a { color: var(--text-muted); font-weight: 500; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        /* Botões */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 8px; font-weight: 500; font-size: 0.95rem; cursor: pointer; border: none; transition: all 0.2s ease; }
+        .btn-primary { background-color: var(--primary); color: white; box-shadow: var(--shadow-sm); }
+        .btn-primary:hover { background-color: var(--primary-hover); color: white; box-shadow: var(--shadow-md); transform: translateY(-1px); }
+        .btn-outline { background-color: transparent; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { background-color: #f3f4f6; }
+        .cart-nav-btn { font-size: 1.3rem; padding: 5px; border: none; background: transparent; }
+        .cart-nav-btn:hover { transform: scale(1.1); }
+        
+        footer { background-color: var(--surface); border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+        .alert { padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; }
+        .alert-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .alert-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="{% url 'home' %}" class="logo">🛍️ MinhaLoja</a>
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Início</a>
+                <a href="{% url 'lista_produtos' %}">Produtos</a>
+                <a href="{% url 'ver_carrinho' %}" class="cart-nav-btn" title="Ver Carrinho">🛒</a>
+                <a href="{% url 'cadastrar_produtos' %}" class="btn btn-primary">+ Novo Produto</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <div class="container">
+            {% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags }}">{{ message }}</div>{% endfor %}{% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    <footer><div class="container"><p>&copy; 2024 MinhaLoja Virtual. Trabalho de Fim de Curso.</p></div></footer>
+</body>
+</html>

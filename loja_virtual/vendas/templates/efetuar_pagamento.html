@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Efetuar Pagamento{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 50px auto; background: var(--surface); padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow-md);">
+    <div style="text-align: center; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 20px;">
+        <h2 style="color: var(--text-main);">💳 Pagamento</h2>
+        <p style="color: var(--text-muted);">Encomenda <strong>#{{ encomenda.id }}</strong></p>
+        <h3 style="color: var(--success); margin-top: 10px;">Total a Pagar: Kz {{ encomenda.valor_total }}</h3>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Mostra apenas o campo do método de pagamento -->
+        {% for field in form %}
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; margin-bottom: 8px;">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<div style="color: var(--danger); font-size: 0.85rem;">{{ field.errors.0 }}</div>{% endif %}
+            </div>
+        {% endfor %}
+        
+        <div style="display: flex; gap: 15px; margin-top: 30px;">
+            <a href="{% url 'lista_produtos' %}" class="btn btn-outline" style="flex: 1; justify-content: center;">Cancelar</a>
+            <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center; background: var(--success); border-color: var(--success);">Confirmar Pagamento</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

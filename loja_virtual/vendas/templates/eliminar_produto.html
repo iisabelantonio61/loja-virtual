@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Produto{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto; text-align: center; background: var(--surface); padding: 40px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-md);">
+    <h2 style="color: var(--danger); margin-bottom: 20px;">⚠️ Confirmar Eliminação</h2>
+    <p style="margin-bottom: 30px; font-size: 1.1rem;">Tem a certeza que deseja eliminar o produto <strong>"{{ produto.nome }}"</strong>?</p>
+    <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem;">Esta ação não pode ser desfeita.</p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div style="display: flex; justify-content: center; gap: 15px;">
+            <a href="{% url 'lista_produtos' %}" class="btn btn-outline">Cancelar</a>
+            <button type="submit" class="btn" style="background: var(--danger); color: white;">Sim, Eliminar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
